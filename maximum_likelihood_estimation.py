@@ -52,7 +52,7 @@ def estimate_normal(data):
 def two_classes_example():
     mean_1 = 5 
     std_1 = 2
-    mean_2 = 8
+    mean_2 = 10
     std_2 = 3
 
     data_class1 = np.random.normal(loc=mean_1, scale=std_1, size=1000)
@@ -65,7 +65,12 @@ def two_classes_example():
     estimate_normal(data_class2)
 
     new_data_1 = np.random.normal(loc=mean_1,scale=std_1, size=1)   # generate new data to predict 
-    new_data_2 = np.random.normal(loc=mean_2,scale=std_2, size=1)
+
+    p1 = stats.norm.pdf(new_data_1, mean_1, std_1)
+    p2 = stats.norm.pdf(new_data_1, mean_2, std_2)
+
+    print(f"Probability of {new_data_1} belonging to class 1: {p1}")
+    print(f"Probability of {new_data_1} belonging to class 2: {p2}")
 
     plt.show()
     
