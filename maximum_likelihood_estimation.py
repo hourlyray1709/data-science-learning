@@ -1,6 +1,7 @@
 import numpy as np 
 import scipy.stats as stats 
 import matplotlib.pyplot as plt 
+from mpl_toolkits.mplot3d import Axes3D
 
 def find_mean(a):
     _sum = 0 
@@ -73,6 +74,41 @@ def two_classes_example():
     print(f"Probability of {new_data_1} belonging to class 2: {p2}")
 
     plt.show()
+
+def estimate_normal2d(data): 
+    mean = np.mean(data, axis=0)      # get mean along rows - mean of all 2d feature entries 
+    var = np.var(data, axis=0)        # get variance along rows 
+    std = np.sqrt(var)
+
+    return mean, std
+
+def two_dimensional_features(): 
+    fig = plt.figure() 
+    ax = fig.add_subplot(projection='3d')
+    mean_1 = [5, 100]                # independent features 
+    std_1 = [4, 10]
+
+    data_class1 = np.column_stack((
+        np.random.normal(loc=mean_1[0], scale=std_1[0], size=100),                # x and y modelled as normal distribution 
+        np.random.normal(loc=mean_1[1], scale=std_1[1], size=100)
+    ))
+
+    x = data_class1[:, 0]
+    y = data_class1[:, 1]
+    smooth_x = np.linspace(min(x)-1, max(x)+1, 100)
+    smooth_y = np.linspace(min(y)-1, max(y)+1, 100)
+    X, Y = np.meshgrid(smooth_x,smooth_y, indexing='ij')
+    mean, std = estimate_normal2d(data_class1)
+    Z1 = stats.norm.pdf(X, mean[0], std[0]) 
+    Z2 = stats.norm.pdf(Y, mean[1], std[1])
+    Z3 = Z1 * Z2
+    surf = ax.plot_surface(X,Y,Z3, cmap="viridis")
+    plt.show()
+
+def multi_class_two_dimensional_features(): 
+    fig = plt.figure() 
+    ax = fig.add_subplot(projection='3d')
     
 
-two_classes_example()
+    
+two_dimensional_features()
